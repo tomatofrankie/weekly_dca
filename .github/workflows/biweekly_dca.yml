@@ -4,7 +4,7 @@ on:
   # Runs every Monday at 23:37 UTC (07:37 AM HKT Tuesday, after U.S. Monday close)
   # Adjust to '37 23 * * 5' UTC (07:37 AM HKT Saturday) if you prefer Friday close
   schedule:
-    - cron: '00 16 * * 2'
+    - cron: '00 16 * * 1'
 
   # Allows one-click manual runs from the GitHub Actions UI at any time
   # (manual runs bypass the bi-weekly skip check)
