@@ -1,0 +1,80 @@
+2026-11-30 16:42:43 - INFO - ============================================================
+2026-11-30 16:42:43 - INFO - Configuration loaded:
+2026-11-30 16:42:43 - INFO -   VIX Threshold: 18
+2026-11-30 16:42:43 - INFO -   Retracement Levels: [0.08, 0.16, 0.24]
+2026-11-30 16:42:43 - INFO -   Multipli#ers: {'base': 1, 'level1': 2, 'level2': 4, 'level3': 8}
+2026-11-30 16:42:43 - INFO - ============================================================
+2026-11-30 16:42:43 - INFO - 
+🚀 Starting SPY Martingale DCA Contribution Calculator...
+2026-11-30 16:42:43 - INFO - Execution started at: 2026-11-30 16:42:43
+2026-11-30 16:42:43 - INFO - Fetching current market data...
+2026-11-30 16:42:43 - INFO - ------------------------------------------------------------
+2026-11-30 16:42:43 - INFO - Downloading VIX data...
+2026-11-30 16:42:43 - INFO - VIX data retrieved: 22.98
+2026-11-30 16:42:43 - INFO - Downloading SPY data (1 year)...
+2026-11-30 16:42:43 - INFO - SPY current price: $672.21
+2026-11-30 16:42:43 - INFO - SPY 52-week high: $716.20
+2026-11-30 16:42:43 - INFO - Calculated retracement: 6.14%
+2026-11-30 16:42:43 - INFO - Last market update: 2026-11-30 00:00:00
+2026-11-30 16:42:43 - INFO - Market data fetch completed successfully
+2026-11-30 16:42:43 - INFO - Calculating contribution multiplier...
+2026-11-30 16:42:43 - INFO - Input parameters - VIX: 22.98, Retracement: 6.14%
+2026-11-30 16:42:43 - INFO - VIX (22.98) exceeds threshold (18)
+2026-11-30 16:42:43 - INFO - VIX elevated but retracement insufficient: 6.1%
+2026-11-30 16:42:43 - INFO - Contribution calculation completed
+2026-11-30 16:42:43 - INFO - 
+📊 UPDATING STRATEGY HISTORY (Backtest)...
+2026-11-30 16:42:43 - INFO - ------------------------------------------------------------
+2026-11-30 16:42:43 - INFO - Strategy history updated: 2026-11-30, Entry Price: $672.21, Total Contribution: $32000, Portfolio Value: $32798.12, No. of Contributions: 32
+2026-11-30 16:42:43 - INFO - 
+============================================================
+2026-11-30 16:42:43 - INFO - 📊 SPY MARTINGALE DCA - CURRENT CONTRIBUTION ALERT
+2026-11-30 16:42:43 - INFO - ============================================================
+2026-11-30 16:42:43 - INFO - 
+📅 Last Market Update: 2026-11-30 00:00:00
+2026-11-30 16:42:43 - INFO - 
+📈 CURRENT MARKET CONDITIONS:
+2026-11-30 16:42:43 - INFO - ------------------------------------------------------------
+2026-11-30 16:42:43 - INFO -   VOO Price:           $672.21
+2026-11-30 16:42:43 - INFO -   52-Week High:        $716.20
+2026-11-30 16:42:43 - INFO -   Retracement:         6.14%
+2026-11-30 16:42:43 - INFO -   VIX Level:           22.98
+2026-11-30 16:42:43 - INFO - 
+💰 CONTRIBUTION RECOMMENDATION:
+2026-11-30 16:42:43 - INFO - ------------------------------------------------------------
+2026-11-30 16:42:43 - INFO -   Multiplier:          1x
+2026-11-30 16:42:43 - INFO - 
+💵 Current Portfolio:
+2026-11-30 16:42:43 - INFO -   Entry Price:         $672.21
+2026-11-30 16:42:43 - INFO -   Total Contribution:  $32000
+2026-11-30 16:42:43 - INFO -   Portfolio Value:     $32798.12
+2026-11-30 16:42:44 - INFO - Telegram notification sent successfully
+2026-11-30 16:42:44 - INFO - 
+🎯 TRIGGER ANALYSIS:
+2026-11-30 16:42:44 - INFO - ------------------------------------------------------------
+2026-11-30 16:42:44 - INFO -   VIX > 18 but retracement only 6.1% (< 8%)
+2026-11-30 16:42:44 - INFO - 
+📊 RETRACEMENT LEVELS:
+2026-11-30 16:42:44 - INFO - ------------------------------------------------------------
+2026-11-30 16:42:44 - INFO -   🟢 0%-8%: 1x - Normal ← YOU ARE HERE
+2026-11-30 16:42:44 - INFO -   🟡 8%-16%: 2x - Moderate Dip
+2026-11-30 16:42:44 - INFO -   🟠 16%-24%: 4x - Significant Dip
+2026-11-30 16:42:44 - INFO -   🔴 24%-∞%: 8x - Major Dip
+2026-11-30 16:42:44 - INFO - 
+============================================================
+2026-11-30 16:42:44 - INFO - ✅ Normal contribution period - standard DCA amount
+2026-11-30 16:42:44 - INFO - ============================================================
+
+2026-11-30 16:42:44 - INFO - 
+📊 HISTORICAL CONTEXT (Past 5 Years):
+2026-11-30 16:42:44 - INFO - ------------------------------------------------------------
+2026-11-30 16:42:44 - INFO - Fetching 5-year historical data...
+2026-11-30 16:42:44 - INFO -   VOO Price Percentile:    89.7%
+2026-11-30 16:42:44 - INFO -   VIX Level Percentile:    79.4%
+2026-11-30 16:42:44 - WARNING -   ⚠️  VIX is elevated (top 21% of readings)
+2026-11-30 16:42:44 - INFO - ------------------------------------------------------------
+2026-11-30 16:42:44 - INFO - Historical context analysis completed
+2026-11-30 16:42:44 - INFO - 
+✅ Analysis complete!
+2026-11-30 16:42:44 - INFO - Execution completed at: 2026-11-30 16:42:44
+
