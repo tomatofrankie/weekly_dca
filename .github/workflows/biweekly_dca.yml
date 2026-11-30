@@ -1,17 +1,16 @@
 name: Weekly DCA Execution & Telegram Notification
 
 on:
-  # Runs every Monday at 23:37 UTC (07:37 AM HKT Tuesday, after U.S. Monday close)
-  # Adjust to '37 23 * * 5' UTC (07:37 AM HKT Saturday) if you prefer Friday close
-  schedule:
-    - cron: '00 16 * * 1'
-
-  # Allows one-click manual runs from the GitHub Actions UI at any time
-  # (manual runs bypass the bi-weekly skip check)
   workflow_dispatch:
+    inputs:
+      force_run:
+        description: "Force run even on odd ISO weeks (for manual testing)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
-  contents: write  # Needed so GitHub Actions can commit updated position.csv / logs back to main
+  contents: write # Needed so GitHub Actions can commit updated position.csv / logs back to main
 
 jobs:
   check-biweekly-schedule:
@@ -19,18 +18,17 @@ jobs:
     outputs:
       should_run: ${{ steps.week_check.outputs.should_run }}
     steps:
-      - name: Check Bi-Weekly Schedule Parity
+      - name: Check Bi-Weekly Schedule Parity (HKT)
         id: week_check
         run: |
-          # Manual workflow_dispatch always runs
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force_run }}" = "true" ]; then
             echo "should_run=true" >> "$GITHUB_OUTPUT"
-            echo "Manual trigger detected — running DCA."
+            echo "Manual force_run enabled — running DCA."
             exit 0
           fi
 
-          # ISO week number (1..53). Change `== 0` to `== 1` to flip to odd weeks.
-          WEEK_NUM=$(date -u +%-V)
+          # Use Hong Kong local date so Monday 00:00 HKT is never miscounted as Sunday UTC
+          WEEK_NUM=$((10#$(TZ=Asia/Hong_Kong date +%V)))
           if [ $((WEEK_NUM % 2)) -eq 0 ]; then
             echo "should_run=true" >> "$GITHUB_OUTPUT"
             echo "ISO Week $WEEK_NUM is an EVEN week — running bi-weekly DCA."
@@ -43,13 +41,12 @@ jobs:
     needs: check-biweekly-schedule
     if: needs.check-biweekly-schedule.outputs.should_run == 'true'
     runs-on: ubuntu-latest
-
     steps:
       - name: 1. Checkout Repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
       - name: 2. Set Up Python 3.11
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
@@ -67,13 +64,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          # Use $((10#$(date +%V) % 2 == 0)) for even weeks, or == 1 for odd weeks
-          if [ $((10#$(date +%V) % 2)) -eq 0 ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            python main.py
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          fi
+          python main.py
 
       - name: 5. Commit Updated Position & Log Files
         run: |
