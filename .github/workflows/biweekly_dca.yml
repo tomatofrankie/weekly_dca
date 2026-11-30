@@ -67,7 +67,13 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          python main.py
+          # Use $((10#$(date +%V) % 2 == 0)) for even weeks, or == 1 for odd weeks
+          if [ $((10#$(date +%V) % 2)) -eq 0 ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            python main.py
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: 5. Commit Updated Position & Log Files
         run: |
