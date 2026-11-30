@@ -2,12 +2,6 @@ name: Weekly DCA Execution & Telegram Notification
 
 on:
   workflow_dispatch:
-    inputs:
-      force_run:
-        description: "Force run even on odd ISO weeks (for manual testing)"
-        type: boolean
-        required: false
-        default: false
 
 permissions:
   contents: write # Needed so GitHub Actions can commit updated position.csv / logs back to main
@@ -21,12 +15,6 @@ jobs:
       - name: Check Bi-Weekly Schedule Parity (HKT)
         id: week_check
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force_run }}" = "true" ]; then
-            echo "should_run=true" >> "$GITHUB_OUTPUT"
-            echo "Manual force_run enabled — running DCA."
-            exit 0
-          fi
-
           # Use Hong Kong local date so Monday 00:00 HKT is never miscounted as Sunday UTC
           WEEK_NUM=$((10#$(TZ=Asia/Hong_Kong date +%V)))
           if [ $((WEEK_NUM % 2)) -eq 0 ]; then
