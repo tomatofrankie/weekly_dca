@@ -18,8 +18,6 @@ except ImportError:
 API_KEY = os.environ.get("API_KEY") or getattr(config, "API_KEY", None)
 CHANNEL_ID = os.environ.get("CHANNEL_ID") or getattr(config, "CHANNEL_ID", None)
 
-print(API_KEY,CHANNEL_ID)
-
 
 async def send_to_channel(multiplier, new_entry):
     time = datetime.now()# + timedelta(hours=8)  # Adjust to your timezone
