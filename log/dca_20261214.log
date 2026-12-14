@@ -1,0 +1,173 @@
+2026-12-14 16:13:36 - INFO - ============================================================
+2026-12-14 16:13:36 - INFO - Configuration loaded:
+2026-12-14 16:13:36 - INFO -   VIX Threshold: 18
+2026-12-14 16:13:36 - INFO -   Retracement Levels: [0.08, 0.16, 0.24]
+2026-12-14 16:13:36 - INFO -   Multipli#ers: {'base': 1, 'level1': 2, 'level2': 4, 'level3': 8}
+2026-12-14 16:13:36 - INFO - ============================================================
+2026-12-14 16:13:36 - INFO - 
+🚀 Starting SPY Martingale DCA Contribution Calculator...
+2026-12-14 16:13:36 - INFO - Execution started at: 2026-12-14 16:13:36
+2026-12-14 16:13:36 - INFO - Fetching current market data...
+2026-12-14 16:13:36 - INFO - ------------------------------------------------------------
+2026-12-14 16:13:36 - INFO - Downloading VIX data...
+2026-12-14 16:13:37 - INFO - VIX data retrieved: 22.43
+2026-12-14 16:13:37 - INFO - Downloading SPY data (1 year)...
+2026-12-14 16:13:37 - INFO - SPY current price: $651.00
+2026-12-14 16:13:37 - INFO - SPY 52-week high: $716.20
+2026-12-14 16:13:37 - INFO - Calculated retracement: 9.10%
+2026-12-14 16:13:37 - INFO - Last market update: 2026-12-14 00:00:00
+2026-12-14 16:13:37 - INFO - Market data fetch completed successfully
+2026-12-14 16:13:37 - INFO - Calculating contribution multiplier...
+2026-12-14 16:13:37 - INFO - Input parameters - VIX: 22.43, Retracement: 9.10%
+2026-12-14 16:13:37 - INFO - VIX (22.43) exceeds threshold (18)
+2026-12-14 16:13:37 - INFO - Level 1 trigger: Multiplier = 2x (Retracement ≥8%)
+2026-12-14 16:13:37 - INFO - Contribution calculation completed
+2026-12-14 16:13:37 - INFO - 
+📊 UPDATING STRATEGY HISTORY (Backtest)...
+2026-12-14 16:13:37 - INFO - ------------------------------------------------------------
+2026-12-14 16:13:37 - INFO - Strategy history updated: 2026-12-14, Entry Price: $651.00, Total Contribution: $34000, Portfolio Value: $33763.25, No. of Contributions: 33
+2026-12-14 16:13:37 - INFO - 
+============================================================
+2026-12-14 16:13:37 - INFO - 📊 SPY MARTINGALE DCA - CURRENT CONTRIBUTION ALERT
+2026-12-14 16:13:37 - INFO - ============================================================
+2026-12-14 16:13:37 - INFO - 
+📅 Last Market Update: 2026-12-14 00:00:00
+2026-12-14 16:13:37 - INFO - 
+📈 CURRENT MARKET CONDITIONS:
+2026-12-14 16:13:37 - INFO - ------------------------------------------------------------
+2026-12-14 16:13:37 - INFO -   VOO Price:           $651.00
+2026-12-14 16:13:37 - INFO -   52-Week High:        $716.20
+2026-12-14 16:13:37 - INFO -   Retracement:         9.10%
+2026-12-14 16:13:37 - INFO -   VIX Level:           22.43
+2026-12-14 16:13:37 - INFO - 
+💰 CONTRIBUTION RECOMMENDATION:
+2026-12-14 16:13:37 - INFO - ------------------------------------------------------------
+2026-12-14 16:13:37 - INFO -   Multiplier:          2x
+2026-12-14 16:13:37 - INFO - 
+💵 Current Portfolio:
+2026-12-14 16:13:37 - INFO -   Entry Price:         $651.00
+2026-12-14 16:13:37 - INFO -   Total Contribution:  $34000
+2026-12-14 16:13:37 - INFO -   Portfolio Value:     $33763.25
+2026-12-14 16:13:38 - ERROR - Failed to send Telegram notification: httpx.ConnectError: 
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/httpx/_transports/default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/httpcore/_async/connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/httpcore/_async/connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/httpcore/_async/connection.py", line 101, in handle_async_request
+    raise exc
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/httpcore/_async/connection.py", line 78, in handle_async_request
+    stream = await self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/httpcore/_async/connection.py", line 156, in _connect
+    stream = await stream.start_tls(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/httpcore/_backends/anyio.py", line 67, in start_tls
+    with map_exceptions(exc_map):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/telegram/request/_httpxrequest.py", line 279, in do_request
+    res = await self._client.request(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/httpx/_client.py", line 1540, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/httpx/_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/httpx/_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/httpx/_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/httpx/_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/httpx/_transports/default.py", line 393, in handle_async_request
+    with map_httpcore_exceptions():
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/weekly_dca/weekly_dca/main.py", line 214, in display_notification
+    asyncio.run(tg.send_to_channel(contribution_info['multiplier'], new_entry))
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/work/weekly_dca/weekly_dca/tg.py", line 44, in send_to_channel
+    await bot.send_message(chat_id=CHANNEL_ID, text=message)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/telegram/_bot.py", line 1138, in send_message
+    return await self._send_message(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/telegram/_bot.py", line 828, in _send_message
+    result = await self._post(
+             ^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/telegram/_bot.py", line 712, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/telegram/_bot.py", line 741, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/telegram/request/_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/telegram/request/_baserequest.py", line 305, in _request_wrapper
+    code, payload = await self.do_request(
+                    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/telegram/request/_httpxrequest.py", line 303, in do_request
+    raise NetworkError(f"httpx.{err.__class__.__name__}: {err}") from err
+telegram.error.NetworkError: httpx.ConnectError: 
+2026-12-14 16:13:38 - INFO - 
+🎯 TRIGGER ANALYSIS:
+2026-12-14 16:13:38 - INFO - ------------------------------------------------------------
+2026-12-14 16:13:38 - INFO -   VIX > 18 AND SPY down 9.1% from high (≥8%)
+2026-12-14 16:13:38 - INFO - 
+📊 RETRACEMENT LEVELS:
+2026-12-14 16:13:38 - INFO - ------------------------------------------------------------
+2026-12-14 16:13:38 - INFO -   🟢 0%-8%: 1x - Normal
+2026-12-14 16:13:38 - INFO -   🟡 8%-16%: 2x - Moderate Dip ← YOU ARE HERE
+2026-12-14 16:13:38 - INFO -   🟠 16%-24%: 4x - Significant Dip
+2026-12-14 16:13:38 - INFO -   🔴 24%-∞%: 8x - Major Dip
+2026-12-14 16:13:38 - INFO - 
+============================================================
+2026-12-14 16:13:38 - WARNING - ⚠️  ELEVATED MULTIPLIER ACTIVE - BUYING OPPORTUNITY! ⚠️
+2026-12-14 16:13:38 - INFO - ============================================================
+
+2026-12-14 16:13:38 - INFO - 
+📊 HISTORICAL CONTEXT (Past 5 Years):
+2026-12-14 16:13:38 - INFO - ------------------------------------------------------------
+2026-12-14 16:13:38 - INFO - Fetching 5-year historical data...
+2026-12-14 16:13:38 - INFO -   VOO Price Percentile:    87.5%
+2026-12-14 16:13:38 - INFO -   VIX Level Percentile:    77.6%
+2026-12-14 16:13:38 - WARNING -   ⚠️  VIX is elevated (top 22% of readings)
+2026-12-14 16:13:38 - INFO - ------------------------------------------------------------
+2026-12-14 16:13:38 - INFO - Historical context analysis completed
+2026-12-14 16:13:38 - INFO - 
+✅ Analysis complete!
+2026-12-14 16:13:38 - INFO - Execution completed at: 2026-12-14 16:13:38
+
